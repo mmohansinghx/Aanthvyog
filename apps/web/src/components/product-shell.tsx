@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowIcon, DemoBadge, DemoNotice, Wordmark } from "@/components/ui";
+import { getCurrentUser } from "@/lib/supabase-auth";
+import { redirect } from "next/navigation";
+import { SignOutButton } from "@/components/auth-actions";
 
 const navigation = [
   { href: "/dashboard", label: "Overview", icon: "overview" },
@@ -34,13 +37,16 @@ function NavGlyph({ type }: { type: string }) {
   );
 }
 
-export function ProductShell({
+export async function ProductShell({
   children,
   active = "overview",
 }: {
   children: ReactNode;
   active?: "overview" | "projects";
 }) {
+  const user = await getCurrentUser().catch(() => null);
+  if (!user) redirect("/login");
+
   return (
     <div className="app-shell">
       <aside className="sidebar" aria-label="Main navigation">
@@ -91,8 +97,7 @@ export function ProductShell({
         </div>
         <div className="sidebar-footer">
           <div className="preview-avatar" aria-hidden="true">A</div>
-          <div><strong>Demo workspace</strong><span>No signed-in user</span></div>
-          <DemoBadge />
+          <div><strong>{user.user_metadata?.user_name || user.email || "Signed-in user"}</strong><span>GitHub account</span></div>
         </div>
       </aside>
 
@@ -105,8 +110,9 @@ export function ProductShell({
             <strong>Preview</strong>
           </div>
           <div className="topbar-actions">
-            <span className="preview-chip"><span className="preview-chip-dot" />Interface preview</span>
+            <span className="preview-chip"><span className="preview-chip-dot" />Signed in</span>
             <Link className="topbar-access" href="/access">Access status</Link>
+            <SignOutButton />
           </div>
         </header>
 
