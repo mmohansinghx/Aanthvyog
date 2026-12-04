@@ -31,7 +31,7 @@ The helper temporarily prepends the already verified Node.js `24.22.3` directory
 
 The refreshed landing page presents the proposed workflow and planned agent roles. The dashboard and workspace use static, visibly labelled fixtures. The request builder covers product type, intended outcome and users, required features, authentication/data needs, technology preference, constraints, and extra context. It validates and summarizes the brief in page state only. Approval actions are disabled; the activity page contains illustrative events rather than an audit log.
 
-The form does not submit to a server and its preview is held only in component state. The dashboard, workspace, approval, and activity content comes from `src/lib/demo-data.ts`; it is not database-backed. There is no authentication, API, persistence, Catalyst configuration, AI provider, agent execution, or generated-code execution. Do not enter sensitive or private data.
+The form does not submit to a server and its preview is held only in component state. The dashboard, workspace, approval, and activity content comes from `src/lib/demo-data.ts`; it is not database-backed. There is no authentication, API, persistence, Supabase configuration, AI provider, agent execution, or generated-code execution. The approved Supabase setup foundation is documented in ../../docs/PHASE_1_SUPABASE_SETUP.md; it is not yet connected to this app. Do not enter sensitive or private data.
 
 ## Local checks
 

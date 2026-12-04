@@ -59,7 +59,7 @@ export default function DashboardPage() {
             </div>
             <p className="activity-footnote">No agents are running in this preview.</p>
           </section>
-          <section className="agent-empty panel" aria-label="Agent activity status">
+          <section className="agent-empty panel" id="agent-activity" aria-label="Agent activity status">
             <div className="agent-empty-icon" aria-hidden="true">✳</div>
             <div><p className="eyebrow">AGENT ACTIVITY</p><h2>Not connected</h2><p>No AI provider or agent execution is configured for this local preview.</p></div>
             <span className="status-pill status-draft">No runs</span>
