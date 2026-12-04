@@ -3,7 +3,7 @@
 **Status:** In Design
 **Operational status:** none of the agents or orchestration infrastructure is implemented or connected to a model provider.
 
-**M1 boundary:** The planned agent-activity interface reports persisted request/task lifecycle facts only. M1 does not run Architect, Engineer, or QA agents, call a model, execute generated code, or claim simulated activity as successful execution. Any preview fixture must be visibly labelled demo data.
+**M1 boundary:** The planned agent-activity interface reports persisted request/task lifecycle facts only. M1 does not run Architect, Engineer, QA, or Presentation Designer agents, call a model, execute generated code, or claim simulated activity as successful execution. Any preview fixture must be visibly labelled demo data.
 
 ## Roles
 ### Agent 1 - Architect
@@ -15,7 +15,7 @@ Implements only an approved specification in an isolated workspace. It may creat
 ### Agent 3 - QA & Delivery
 Independently checks requirement traceability, code, tests, APIs, data operations, authorization, security, defects, documentation, and handover. It returns actionable findings to Engineer and re-reviews fixes. It does not accept Engineer self-reported success as evidence.
 
-## Proposed lifecycle
+### Agent 4 - Presentation Designer\nTransforms an approved project brief, validated product requirements, and authorized project artifacts into a presentation plan and editable slide deck. It is responsible for narrative structure, slide hierarchy, concise copy, visual direction, diagrams and charts grounded in supplied data, speaker notes, and an editable PPTX handoff. It must not invent metrics, expose secrets or personal data, or treat unapproved project content as final. The deck is a separate deliverable and does not replace QA evidence or human approval.\n\n## Presentation handoff\nThe planned presentation artifact should record its source project and specification version, slide outline, theme, assets, speaker notes, export format, and generation status. QA should verify that the exported file opens, slide content is readable, charts match source data, and no unsupported claims were introduced. Until a presentation engine and storage are implemented, the UI must label this role as planned and must not claim to generate a real PPTX.\n\n## Proposed lifecycle
 ~~~text
 REQUEST_RECEIVED
   -> REQUEST_VALIDATED
