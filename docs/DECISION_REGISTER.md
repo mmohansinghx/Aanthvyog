@@ -96,3 +96,26 @@ On 2026-11-12 the founder authorized a local-only frontend foundation, a side-by
 - [Catalyst Node.js security update](https://docs.catalyst.zoho.com/en/announcements/2026/node-security-update/)
 - [Catalyst CLI release notes](https://docs.catalyst.zoho.com/en/release-notes/cli/)
 - [Catalyst Slate introduction](https://docs.catalyst.zoho.com/en/slate/help/introduction/)
+
+
+## Founder-approved provider change — 2026-12-04
+
+The founder approved replacing the proposed Catalyst direction with the following zero-budget stack for the next implementation phases. Approval records the intended direction only; it does not establish account setup, current free-tier eligibility, technical verification, or implementation.
+
+| Area | Approved direction | Current evidence/status |
+|---|---|---|
+| Authentication and database | Supabase Auth + Postgres | Founder Approved; account, region, OAuth configuration, RLS execution and quotas not yet verified. |
+| AI planning | Google Gemini API free tier | Founder Approved; exact model ID, free quota, rate limits and terms must be checked before integration. |
+| PowerPoint | PptxGenJS | Founder Approved; migration from the initial custom PPTX template generator is planned for Phase 5. |
+| Repository connection | GitHub OAuth | Founder Approved; minimum scopes, token handling and OAuth app setup remain to be implemented and tested. |
+| Generated website publishing | GitHub Pages | Founder Approved; repository creation, Pages enablement and publication workflow remain unimplemented. |
+| App hosting | Vercel Hobby, non-commercial use only | Founder Approved with strict free-tier/non-commercial constraint; production deployment requires separate approval and current terms verification. |
+| Budget | INR 0; no card, paid plan, paid API, overage or billable activation | Founder Approved; pause if a requirement cannot be met without payment. |
+
+### Supabase Phase 1 evidence
+
+- Migration proposal: `supabase/migrations/202612040001_initial_projects.sql`.
+- Setup guide: `docs/PHASE_1_SUPABASE_SETUP.md`.
+- Environment template: `apps/web/.env.example`.
+- These files are implementation groundwork only. The Supabase account, GitHub OAuth provider, credentials, application integration, and end-to-end owner-isolation tests are not yet configured or verified.
+- Never expose a Supabase service-role key in browser code or commit secrets. User-facing database access must use authenticated sessions and RLS.
