@@ -5,9 +5,17 @@ import { ArrowIcon, DemoBadge, DemoNotice, Wordmark } from "@/components/ui";
 const navigation = [
   { href: "/dashboard", label: "Overview", icon: "overview" },
   { href: "/dashboard#projects", label: "Projects", icon: "projects" },
+  { href: "/dashboard#agent-activity", label: "AI Agents", icon: "agents", planned: true },
+  { href: "/projects/new", label: "Template Studio", icon: "templates", planned: true },
+  { href: "/projects/new", label: "PPT Studio", icon: "presentation", planned: true },
+  { href: "/access", label: "Deployments", icon: "deployments", planned: true },
 ];
 
 function NavGlyph({ type }: { type: string }) {
+  if (type === "agents") return <svg aria-hidden="true" viewBox="0 0 20 20"><path d="m10 2 2 6 6 2-6 2-2 6-2-6-6-2 6-2z" /></svg>;
+  if (type === "templates") return <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="2.5" width="6" height="6" rx="1" /><rect x="11.5" y="2.5" width="6" height="6" rx="1" /><rect x="2.5" y="11.5" width="6" height="6" rx="1" /><rect x="11.5" y="11.5" width="6" height="6" rx="1" /></svg>;
+  if (type === "presentation") return <svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="3" width="15" height="10" rx="1" /><path d="M10 13v4m-4 0h8M6 7h8" /></svg>;
+  if (type === "deployments") return <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M11 2c4-1 7 0 7 0s1 3 0 7l-6 6-5-5zM7 9l-4 1-1 5 6-1m5 0-1 4 5-1 1-4" /></svg>;
   if (type === "projects") {
     return (
       <svg aria-hidden="true" viewBox="0 0 20 20">
@@ -54,11 +62,12 @@ export function ProductShell({
               >
                 <NavGlyph type={item.icon} />
                 <span>{item.label}</span>
-                {item.label === "Projects" ? <DemoBadge /> : null}
+                {item.planned ? <span className="nav-planned">SOON</span> : item.label === "Projects" ? <DemoBadge /> : null}
               </Link>
             );
           })}
-          <p className="nav-caption nav-caption-spaced">Planning</p>
+          <p className="nav-caption nav-caption-spaced">Build tools</p>
+          <p className="nav-caption nav-caption-spaced">Account</p>
           <Link className="side-nav-link" href="/projects/new">
             <svg aria-hidden="true" viewBox="0 0 20 20">
               <path d="M10 4v12M4 10h12" />
