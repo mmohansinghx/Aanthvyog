@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowIcon, DemoBadge, DemoNotice, Wordmark } from "@/components/ui";
+import { getCurrentUser } from "@/lib/supabase-auth";
+import { redirect } from "next/navigation";
+import { SignOutButton } from "@/components/auth-actions";
 
 const navigation = [
   { href: "/dashboard", label: "Overview", icon: "overview" },
@@ -34,7 +37,7 @@ function NavGlyph({ type }: { type: string }) {
   );
 }
 
-export function ProductShell({
+export async function ProductShell({
   children,
   active = "overview",
 }: {
@@ -105,7 +108,7 @@ export function ProductShell({
             <strong>Preview</strong>
           </div>
           <div className="topbar-actions">
-            <span className="preview-chip"><span className="preview-chip-dot" />Interface preview</span>
+            <span className="preview-chip"><span className="preview-chip-dot" />Signed in</span>
             <Link className="topbar-access" href="/access">Access status</Link>
           </div>
         </header>
