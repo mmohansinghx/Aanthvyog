@@ -25,14 +25,14 @@ export function HeroPrompt() {
         onChange={(event) => setIdea(event.target.value)}
         placeholder="Describe your website, app or product idea..."
         rows={3}
-        minLength={10}
+        minLength={20}
         maxLength={1200}
         required
       />
       <div className="hero-prompt-footer">
         <span>Start with an idea · refine it in your workspace</span>
-        <button className="hero-send-button" type="submit" disabled={idea.trim().length < 10} aria-label="Send idea to project builder">
-          <span className="hero-send-label">Start building</span>
+        <button className="hero-send-button" type="submit" disabled={idea.trim().length < 20} aria-label="Send idea to project builder">
+          <span className="hero-send-label">Send idea</span>
           <span className="hero-send-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none">
               <path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
