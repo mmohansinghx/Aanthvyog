@@ -17,7 +17,7 @@ The anon/publishable key is intended for client-facing Supabase projects and mus
 
 - Local redirect allowlist: `http://localhost:3000/auth/callback`
 - Set the Supabase Site URL to the canonical local URL during local development.
-- Before production testing, add the exact deployed app callback URL, for example `https://YOUR_DEPLOYMENT_HOST/auth/callback`, to the Redirect URLs allowlist and set the production Site URL appropriately.
+- Before testing, add the exact preview or production callback URL to the Redirect URLs allowlist.
 
 ## Flow
 
@@ -37,3 +37,9 @@ The anon/publishable key is intended for client-facing Supabase projects and mus
 - Add database-backed project persistence in the next milestone.
 
 No OAuth client secret or Supabase service-role key belongs in this repository.
+
+For the current Vercel preview branch, add this exact callback URL to Supabase Auth → URL Configuration → Redirect URLs:
+
+`https://aanthvyog-git-feat-supabase-github-auth-mmohansinghx-5368.vercel.app/auth/callback`
+
+For production sign-in, also allowlist `https://aanthvyog.vercel.app/auth/callback`.
