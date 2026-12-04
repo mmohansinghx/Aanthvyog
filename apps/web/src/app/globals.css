@@ -634,3 +634,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .agent-role-card:nth-child(4) .agent-role-number { color: #0284c7; }
 @media (max-width: 1050px) { .agent-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .agent-role-grid { grid-template-columns: 1fr; } }
+
+/* Presentation Designer workspace */
+.presentation-layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr); gap:18px; align-items:start; }
+.presentation-form { display:grid; gap:18px; padding:22px; }
+.presentation-form .panel-heading h2 { margin:5px 0 0; color:#103451; font-family:var(--font-manrope),sans-serif; font-size:20px; font-weight:680; letter-spacing:-.04em; }
+.presentation-field { display:grid; gap:7px; color:#29445f; font-size:11px; font-weight:650; }
+.presentation-field b { color:#0284c7; }
+.presentation-field input,.presentation-field textarea,.presentation-field select { width:100%; min-height:43px; padding:11px 12px; border:1px solid #d3e6f4; border-radius:6px; background:#fbfdff; color:#173b5e; font:inherit; font-weight:450; }
+.presentation-field textarea { min-height:150px; resize:vertical; line-height:1.65; }
+.presentation-field input:focus,.presentation-field textarea:focus,.presentation-field select:focus { border-color:#38bdf8; outline:3px solid #e0f2fe; }
+.presentation-field small { color:#7890a5; font-size:9px; font-weight:450; line-height:1.5; }
+.presentation-fields-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.presentation-form > .button { justify-self:start; min-width:245px; }
+.presentation-disclaimer { margin:0; padding:12px 14px; border:1px solid #dcecf8; border-radius:5px; background:#f2f9ff; color:#607b94; font-size:9px; line-height:1.65; }
+.presentation-error { margin:0; color:#b42318; font-size:11px; }
+.presentation-side { display:grid; gap:14px; }
+.presentation-preview-card { padding:16px; border:1px solid #dcecf8; border-radius:8px; background:#fff; box-shadow:var(--shadow); }
+.presentation-slide-art { display:flex; min-height:245px; flex-direction:column; justify-content:center; gap:17px; margin-top:13px; padding:25px 22px; border:1px solid #d5eaf8; border-radius:5px; background:radial-gradient(circle at 90% 8%,#bae6fd 0,transparent 40%),linear-gradient(135deg,#f5faff,#e8f6ff); color:#103451; }
+.slide-art-kicker { color:#0284c7; font-size:8px; font-weight:800; letter-spacing:.12em; }
+.presentation-slide-art strong { max-width:300px; font-family:var(--font-manrope),sans-serif; font-size:25px; font-weight:750; line-height:1.15; letter-spacing:-.05em; overflow-wrap:anywhere; }
+.slide-art-rule { width:55px; height:3px; border-radius:5px; background:#38bdf8; }
+.presentation-slide-art small { color:#64829b; font-size:7px; font-weight:750; letter-spacing:.16em; }
+.presentation-preview-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding-top:12px; color:#68829a; font-size:8px; }
+.presentation-checklist { padding:16px; }
+.presentation-checklist ul { display:grid; gap:9px; margin:12px 0 0; padding-left:17px; color:#56728a; font-size:10px; line-height:1.5; }
+.presentation-checklist li::marker { color:#0284c7; }
+@media(max-width:850px){.presentation-layout{grid-template-columns:1fr}.presentation-side{grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:620px){.presentation-form{padding:15px}.presentation-fields-grid,.presentation-side{grid-template-columns:1fr}.presentation-form .panel-heading{gap:10px}.presentation-form .panel-heading h2{font-size:18px}.presentation-form>.button{width:100%;min-width:0}.presentation-slide-art{min-height:210px}}
