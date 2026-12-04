@@ -15,7 +15,7 @@ Decision statuses use: Proposed, Founder Approved, Technically Verified, Impleme
 - [Company operating model](docs/COMPANY_OPERATING_MODEL.md) - 15 functional departments, deliverables, inputs, boundaries, dependencies, and reviews.
 - [Project master](docs/PROJECT_MASTER.md) - inspected state, open decisions, and proposed first development milestone.
 - [Decision register](docs/DECISION_REGISTER.md) - approval and verification state for M1 architecture decisions.
-- [Local frontend preview](apps/web/README.md) - local development commands, routes, and demo-only limitations.
+- [Phase 1 Supabase setup](docs/PHASE_1_SUPABASE_SETUP.md) - approved provider direction, zero-spend setup and RLS verification checklist.\n- [Local frontend preview](apps/web/README.md) - local development commands, routes, and demo-only limitations.
 - [M1 technical preflight](docs/M1_TECHNICAL_PREFLIGHT.md) - environment audit, implementation blueprint, service checks, cost controls, and coding sequence.
 - [Phase 2A backend architecture](docs/PHASE_2A_ARCHITECTURE.md) - documentation-only system design and provider verification gates.
 - [Phase 2A database design](docs/PHASE_2A_DATABASE_DESIGN.md) and [API contracts](docs/PHASE_2A_API_CONTRACTS.md) - proposed versioned schema, ownership, validation, and endpoint contracts.
