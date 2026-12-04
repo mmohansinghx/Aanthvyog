@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     if (!["professional", "creative", "minimal"].includes(tone)) return NextResponse.json({ error: "Choose a valid visual direction." }, { status: 400 });
     const bytes = generatePresentation({ title, topic, audience, slideCount, tone });
     const filename = `${(title || "aantvyog-presentation").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48) || "aantvyog-presentation"}.pptx`;
-    return new Response(bytes, { headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.presentationml.presentation", "Content-Disposition": `attachment; filename="${filename}"`, "Cache-Control": "no-store" } });
+    return new Response(Buffer.from(bytes), { headers: { "Content-Type": "application/vnd.openxmlformats-officedocument.presentationml.presentation", "Content-Disposition": `attachment; filename="${filename}"`, "Cache-Control": "no-store" } });
   } catch {
     return NextResponse.json({ error: "Unable to create the presentation. Please try again." }, { status: 400 });
   }
