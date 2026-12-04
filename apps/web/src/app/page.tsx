@@ -1,201 +1,104 @@
 import Link from "next/link";
-import { AgentRolePreviews, WorkflowPreview } from "@/components/preview-cards";
-import { ArrowIcon, DemoBadge, SectionHeading, Wordmark } from "@/components/ui";
 import { HeroPrompt } from "@/components/hero-prompt";
+import { demoProjects } from "@/lib/demo-data";
 
-const principles = [
-  {
-    number: "01",
-    title: "Describe the outcome",
-    copy: "Start with the people, problem, and change you want to make.",
-  },
-  {
-    number: "02",
-    title: "Review the scope",
-    copy: "Make requirements and open questions visible before work begins.",
-  },
-  {
-    number: "03",
-    title: "Agree on the next step",
-    copy: "Keep approval and delivery deliberate, with a clear handover.",
-  },
-];
+function Glyph({ name }: { name: string }) {
+  const paths: Record<string, string> = {
+    home: "M3 10.5 12 3l9 7.5M5.5 9.5V21h13V9.5M9 21v-7h6v7",
+    folder: "M3 6.5h7l2 2H21v10.5H3z",
+    agents: "M12 2.8 14 9l6.2 3-6.2 2.1-2 6.1-2.1-6.1L3.8 12 10 9z",
+    grid: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z",
+    presentation: "M3 4h18v13H3zM12 17v4M8 21h8M8 9h8M8 13h5",
+    rocket: "M14 4c3-2 6-1 6-1s1 3-1 6l-6 6-5-5zM8 10l-4 1-2 5 6-1M14 16l-1 5 5-2 1-4M8 18l-3 3",
+    chart: "M4 20V11M10 20V4M16 20v-7M22 20H2",
+    search: "m20 20-4.5-4.5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0",
+    bell: "M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4",
+    arrow: "M4 12h15M13 6l6 6-6 6",
+    code: "m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14",
+    phone: "M7 2h10v20H7zM10 18h4",
+    bot: "M12 3v3M8 10h.01M16 10h.01M7 7h10a3 3 0 0 1 3 3v8H4v-8a3 3 0 0 1 3-3zM9 18v3M15 18v3",
+    sparkle: "M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8zM19 16l1 2.5 2.5 1-2.5 1L19 23l-1-2.5-2.5-1 2.5-1z",
+  };
+  return <svg viewBox="0 0 24 24" aria-hidden="true"><path d={paths[name] ?? paths.sparkle} /></svg>;
+}
 
-const capabilities = [
-  {
-    number: "01",
-    title: "Structured project briefs",
-    copy: "Capture product goals, users, requirements, and constraints in one readable request.",
-    status: "Interface preview",
-  },
-  {
-    number: "02",
-    title: "Versioned decisions",
-    copy: "Keep the specification under review visible and tie a future approval to a specific version.",
-    status: "Planned",
-  },
-  {
-    number: "03",
-    title: "A visible project trail",
-    copy: "Make future tasks, activity, and handover easy to inspect at each milestone.",
-    status: "Planned",
-  },
+const tools = [
+  { title: "Website Builder", copy: "Create modern websites from a simple idea.", icon: "code", href: "/projects/new", action: "Start building" },
+  { title: "App Builder", copy: "Shape a full-stack web app with a clear brief.", icon: "phone", href: "/projects/new", action: "Create an app" },
+  { title: "PPT Studio", copy: "Plan polished presentations and pitch decks.", icon: "presentation", href: "/projects/new", action: "Plan a deck" },
+  { title: "AI Agents", copy: "Explore the planned Architect, Engineer and QA roles.", icon: "bot", href: "#agents", action: "Meet the agents" },
 ];
 
 export default function Home() {
   return (
-    <main className="landing-page">
-      <header className="landing-nav">
-        <Wordmark />
-        <nav aria-label="Product navigation" className="landing-nav-links">
-          <a href="#product">Product</a>
-          <a href="#how-it-works">How it works</a>
-          <a href="#capabilities">Capabilities</a>
-          <a href="#about">About</a>
-        </nav>
-        <div className="landing-nav-actions">
-          <Link className="nav-access-link" href="/access">Access status</Link>
-          <Link className="button button-primary button-small" href="/dashboard">
-            Explore workspace <ArrowIcon />
-          </Link>
-        </div>
-      </header>
-
-      <section className="landing-hero" id="product">
-        <div className="hero-copy">
-          <div className="hero-kicker">
-            <span className="kicker-line" />
-            PRODUCT DEVELOPMENT, WITH CLARITY
-          </div>
-          <p className="hero-tagline">Intelligence. United.</p>
-          <h1>
-            From an Idea to a <span>Complete Digital Product.</span>
-          </h1>
-          <p className="hero-description">
-            Describe your vision. Structure the requirements. Build, validate
-            and deliver your web application through a coordinated engineering
-            workflow.
-          </p>
-          <HeroPrompt />
-          <div className="hero-actions">
-            <Link className="button button-primary" href="/dashboard">
-              Explore Workspace <ArrowIcon />
-            </Link>
-            <a className="quiet-link" href="#how-it-works">
-              Discover How It Works <ArrowIcon direction="down" />
-            </a>
-          </div>
-          <div className="hero-proof">
-            <DemoBadge>PREVIEW</DemoBadge>
-            <span>
-              The current application is a frontend preview.
-              <strong>No account, database, or AI agents are connected.</strong>
-            </span>
-          </div>
-        </div>
-        <div className="hero-visual">
-          <WorkflowPreview />
-          <div className="hero-visual-caption">
-            <span className="caption-mark" aria-hidden="true">✳</span>
-            <span>Designed for thoughtful handoffs, not rushed automation.</span>
-          </div>
-        </div>
-      </section>
-
-      <section className="landing-section how-section" id="how-it-works">
-        <div className="section-intro">
-          <p className="eyebrow">A CLEARER WAY TO BUILD</p>
-          <h2>Good work starts with shared understanding.</h2>
-          <p>
-            AANTVYOG is being designed to bring a product request, review, and
-            delivery plan into one considered workflow.
-          </p>
-          <DemoBadge>PROPOSED FLOW</DemoBadge>
-        </div>
-        <div className="principle-grid">
-          {principles.map((item) => (
-            <article className="principle-card" key={item.number}>
-              <span className="principle-number">{item.number}</span>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="landing-section capability-section" id="capabilities">
-        <SectionHeading
-          eyebrow="PRODUCT CAPABILITIES"
-          title="The important details stay in view."
-          action={<DemoBadge>IN DEVELOPMENT</DemoBadge>}
-        />
-        <div className="capability-grid">
-          {capabilities.map((item) => (
-            <article className="capability-card" key={item.number}>
-              <div className="capability-card-top">
-                <span>{item.number}</span>
-                <DemoBadge>{item.status === "Planned" ? "PLANNED" : "PREVIEW"}</DemoBadge>
-              </div>
-              <h3>{item.title}</h3>
-              <p>{item.copy}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="landing-section architecture-section">
-        <div className="section-intro section-intro-wide">
-          <p className="eyebrow">THREE PLANNED PRODUCT ROLES</p>
-          <h2>Specialists with clear responsibilities.</h2>
-          <p>
-            These roles describe the intended product architecture. They are
-            design previews only; no agents are connected or executing work.
-          </p>
-        </div>
-        <AgentRolePreviews />
-      </section>
-
-      <section className="landing-section trust-section" id="about">
-        <article className="trust-card trust-card-sage">
-          <span className="trust-icon" aria-hidden="true">01</span>
-          <p className="eyebrow">SECURITY-FIRST BY DESIGN</p>
-          <h2>Control before execution.</h2>
-          <p>
-            Planned safeguards include invite-only access, server-side
-            ownership checks, explicit approvals, and isolated handling of
-            generated work.
-          </p>
-          <DemoBadge>DESIGN COMMITMENTS · NOT IMPLEMENTED</DemoBadge>
-        </article>
-        <article className="trust-card">
-          <span className="trust-icon trust-icon-outline" aria-hidden="true">02</span>
-          <p className="eyebrow">OWNERSHIP & HANDOVER</p>
-          <h2>Your project should stay understandable.</h2>
-          <p>
-            The product is planned to keep project ownership, decisions, and
-            delivery notes visible so a person can review and carry the work
-            forward.
-          </p>
-          <DemoBadge>PLANNED</DemoBadge>
-        </article>
-      </section>
-
-      <section className="landing-cta">
-        <div>
-          <p className="eyebrow">START WITH A CLEAR BRIEF</p>
-          <h2>Bring your idea into focus.</h2>
-          <p>Explore the current interface preview using clearly marked sample records.</p>
-        </div>
-        <Link className="button button-light" href="/dashboard">
-          Explore Workspace <ArrowIcon />
+    <main className="command-home" id="home">
+      <aside className="command-sidebar">
+        <Link href="/" className="command-brand" aria-label="AANTVYOG home">
+          <span className="brand-symbol">A</span><span>AANTVYOG</span>
         </Link>
-      </section>
+        <nav className="command-nav" aria-label="Main navigation">
+          <a className="command-nav-link active" href="#home"><Glyph name="home" />Home</a>
+          <a className="command-nav-link" href="#recent-projects"><Glyph name="folder" />Projects</a>
+          <a className="command-nav-link" href="#agents"><Glyph name="agents" />AI Agents</a>
+          <a className="command-nav-link" href="#toolkit"><Glyph name="grid" />Template Studio</a>
+          <a className="command-nav-link" href="#ppt-studio"><Glyph name="presentation" />PPT Studio</a>
+          <a className="command-nav-link" href="#publishing"><Glyph name="rocket" />Deployments</a>
+          <span className="command-nav-divider" />
+          <a className="command-nav-link" href="/access"><Glyph name="chart" />Workspace status</a>
+        </nav>
+        <div className="sidebar-bottom-card">
+          <span className="sidebar-card-mark"><Glyph name="sparkle" /></span>
+          <strong>Your ideas, in one workspace.</strong>
+          <p>Start with a brief. Review every step before anything is executed.</p>
+          <Link href="/access">View workspace status <Glyph name="arrow" /></Link>
+        </div>
+        <div className="command-profile">
+          <span className="profile-avatar">A</span>
+          <span><strong>Workspace preview</strong><small>Local demo · not signed in</small></span>
+          <span className="profile-dots">•••</span>
+        </div>
+      </aside>
 
-      <footer className="landing-footer">
-        <Wordmark />
-        <span>Local interface preview · M1 in progress</span>
-        <Link href="/access">Access status <ArrowIcon direction="up-right" /></Link>
-      </footer>
+      <section className="command-main">
+        <header className="command-topbar">
+          <nav aria-label="Quick links"><a href="#toolkit">Build</a><a href="#agents">Agents</a><a href="#toolkit">Templates</a><a href="#about">Resources</a></nav>
+          <div className="command-top-actions"><a href="#recent-projects" aria-label="Recent projects"><Glyph name="search" /></a><a href="/access" aria-label="Workspace status"><Glyph name="bell" /></a><span className="top-avatar">A</span></div>
+        </header>
+
+        <div className="command-content">
+          <section className="command-hero">
+            <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
+            <div className="hero-pill"><Glyph name="sparkle" /> AI WORKSPACE FOR BUILDERS</div>
+            <h1>Build with <span>AANTVYOG</span></h1>
+            <p className="command-hero-copy">Turn your ideas into websites, apps, and presentations —<br className="desktop-break" /> with a team of specialized AI agents.</p>
+            <HeroPrompt />
+            <div className="prompt-types" aria-label="Supported project types">
+              <span><Glyph name="grid" /> Website</span><span><Glyph name="phone" /> Web App</span><span><Glyph name="presentation" /> Presentation</span><span><Glyph name="sparkle" /> Other</span>
+            </div>
+          </section>
+
+          <section className="tool-grid" id="toolkit" aria-label="Build tools">
+            {tools.map((tool) => <Link className="tool-card" href={tool.href} key={tool.title} id={tool.title === "PPT Studio" ? "ppt-studio" : undefined}>
+              <span className="tool-icon"><Glyph name={tool.icon} /></span><span className="tool-arrow"><Glyph name="arrow" /></span>
+              <h2>{tool.title}</h2><p>{tool.copy}</p><span className="tool-action">{tool.action} <Glyph name="arrow" /></span>
+            </Link>)}
+          </section>
+
+          <section className="recent-section" id="recent-projects">
+            <div className="recent-heading"><div><span className="recent-heading-icon"><Glyph name="folder" /></span><h2>Recent Projects</h2><span className="sample-label">SAMPLE DATA</span></div><Link href="/dashboard">View workspace <Glyph name="arrow" /></Link></div>
+            <div className="recent-grid">
+              {demoProjects.map((project) => <Link className="recent-project" href={`/projects/${project.id}`} key={project.id}>
+                <span className="recent-project-icon">{project.name.slice(0, 1)}</span><span className="recent-project-info"><strong>{project.name}</strong><small>{project.summary}</small><em>{project.updated} · Preview record</em></span><span className="recent-project-arrow"><Glyph name="arrow" /></span>
+              </Link>)}
+              <Link className="recent-project recent-project-new" href="/projects/new"><span className="new-project-plus">+</span><span className="recent-project-info"><strong>Start a new project</strong><small>Turn your next idea into a structured brief.</small><em>New project request</em></span><span className="recent-project-arrow"><Glyph name="arrow" /></span></Link>
+            </div>
+          </section>
+
+          <section className="agents-strip" id="agents"><div><span className="eyebrow">PLANNED AGENT WORKFLOW</span><h2>Specialists. One coordinated team.</h2><p>Architect → Engineer → QA & Delivery. Agent execution is not connected yet.</p></div><Link href="/access">See what is connected <Glyph name="arrow" /></Link></section>
+          <footer className="command-footer" id="about"><span>© AANTVYOG · Intelligence. United.</span><span>Interface preview · Sample projects only · No AI execution yet</span><Link href="/access">Access status</Link></footer>
+          <span id="publishing" className="anchor-target" />
+        </div>
+      </section>
     </main>
   );
 }
