@@ -5,9 +5,11 @@ import { ArrowIcon, DemoBadge, DemoNotice, Wordmark } from "@/components/ui";
 const navigation = [
   { href: "/dashboard", label: "Overview", icon: "overview" },
   { href: "/dashboard#projects", label: "Projects", icon: "projects" },
+  { href: "/presentations", label: "Presentation Designer", icon: "presentation" },
 ];
 
 function NavGlyph({ type }: { type: string }) {
+  if (type === "presentation") { return (<svg aria-hidden="true" viewBox="0 0 20 20"><rect x="2.5" y="3" width="15" height="11" rx="1.5"/><path d="M7 17h6M10 14v3M6 7h8M6 10h5"/></svg>); }
   if (type === "projects") {
     return (
       <svg aria-hidden="true" viewBox="0 0 20 20">
@@ -31,7 +33,7 @@ export function ProductShell({
   active = "overview",
 }: {
   children: ReactNode;
-  active?: "overview" | "projects";
+  active?: "overview" | "projects" | "presentations";
 }) {
   return (
     <div className="app-shell">
@@ -44,7 +46,7 @@ export function ProductShell({
         <nav className="side-nav">
           <p className="nav-caption">Workspace</p>
           {navigation.map((item) => {
-            const selected = item.label.toLowerCase() === active;
+            const selected = (item.label === "Overview" && active === "overview") || (item.label === "Projects" && active === "projects") || (item.label === "Presentation Designer" && active === "presentations");
             return (
               <Link
                 className={"side-nav-link" + (selected ? " is-active" : "")}
@@ -105,6 +107,7 @@ export function ProductShell({
           <Link href="/dashboard">Overview</Link>
           <Link href="/dashboard#projects">Projects</Link>
           <Link href="/projects/new">New request</Link>
+          <Link href="/presentations">Presentation Designer</Link>
           <Link href="/access">Access</Link>
         </nav>
 
