@@ -44,6 +44,9 @@ export async function ProductShell({
   children: ReactNode;
   active?: "overview" | "projects";
 }) {
+  const user = await getCurrentUser().catch(() => null);
+  if (!user) redirect("/login");
+
   return (
     <div className="app-shell">
       <aside className="sidebar" aria-label="Main navigation">
@@ -94,8 +97,8 @@ export async function ProductShell({
         </div>
         <div className="sidebar-footer">
           <div className="preview-avatar" aria-hidden="true">A</div>
-          <div><strong>Demo workspace</strong><span>No signed-in user</span></div>
-          <DemoBadge />
+          <div><strong>{user.user_metadata?.user_name || user.email || "Signed-in user"}</strong><span>GitHub account</span></div>
+          <SignOutButton />
         </div>
       </aside>
 
@@ -109,7 +112,8 @@ export async function ProductShell({
           </div>
           <div className="topbar-actions">
             <span className="preview-chip"><span className="preview-chip-dot" />Signed in</span>
-            <Link className="topbar-access" href="/access">Access status</Link>\n            <SignOutButton />
+            <Link className="topbar-access" href="/access">Access status</Link>
+            <SignOutButton />\n            <SignOutButton />
           </div>
         </header>
 
