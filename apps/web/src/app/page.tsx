@@ -39,6 +39,12 @@ const capabilities = [
     copy: "Make future tasks, activity, and handover easy to inspect at each milestone.",
     status: "Planned",
   },
+  {
+    number: "04",
+    title: "Presentation generation",
+    copy: "Transform approved project briefs into structured slide decks, visual storytelling, and speaker notes.",
+    status: "Planned",
+  },
 ];
 
 export default function Home() {
@@ -68,12 +74,11 @@ export default function Home() {
           </div>
           <p className="hero-tagline">Intelligence. United.</p>
           <h1>
-            From an Idea to a <span>Complete Digital Product.</span>
+            From One Idea to <span>Digital Products & Presentations.</span>
           </h1>
           <p className="hero-description">
-            Describe your vision. Structure the requirements. Build, validate
-            and deliver your web application through a coordinated engineering
-            workflow.
+            Describe your vision. Let coordinated specialist agents plan, build,
+            validate, and prepare polished presentations from the same project context.
           </p>
           <div className="hero-actions">
             <Link className="button button-primary" href="/dashboard">
@@ -95,7 +100,7 @@ export default function Home() {
           <WorkflowPreview />
           <div className="hero-visual-caption">
             <span className="caption-mark" aria-hidden="true">✳</span>
-            <span>Designed for thoughtful handoffs, not rushed automation.</span>
+            <span>Designed for thoughtful handoffs, reliable delivery, and clear storytelling.</span>
           </div>
         </div>
       </section>
@@ -143,11 +148,11 @@ export default function Home() {
 
       <section className="landing-section architecture-section">
         <div className="section-intro section-intro-wide">
-          <p className="eyebrow">THREE PLANNED PRODUCT ROLES</p>
+          <p className="eyebrow">FOUR PLANNED PRODUCT ROLES</p>
           <h2>Specialists with clear responsibilities.</h2>
           <p>
-            These roles describe the intended product architecture. They are
-            design previews only; no agents are connected or executing work.
+            Four specialist roles are planned: Architect, Engineer, QA & Delivery,
+            and Presentation Designer. They are design previews; no agents are connected or executing work.
           </p>
         </div>
         <AgentRolePreviews />
@@ -182,7 +187,7 @@ export default function Home() {
         <div>
           <p className="eyebrow">START WITH A CLEAR BRIEF</p>
           <h2>Bring your idea into focus.</h2>
-          <p>Explore the current interface preview using clearly marked sample records.</p>
+          <p>Explore the interface preview, including the planned presentation workflow.</p>
         </div>
         <Link className="button button-light" href="/dashboard">
           Explore Workspace <ArrowIcon />
