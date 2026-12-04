@@ -113,7 +113,7 @@ export async function ProductShell({
           <div className="topbar-actions">
             <span className="preview-chip"><span className="preview-chip-dot" />Signed in</span>
             <Link className="topbar-access" href="/access">Access status</Link>
-            <SignOutButton />\n            <SignOutButton />
+            <SignOutButton />
           </div>
         </header>
 
