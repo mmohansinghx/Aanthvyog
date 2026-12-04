@@ -573,3 +573,46 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Premium prompt/send action */
+.button-send {
+  min-height: 54px;
+  gap: 18px;
+  padding: 5px 7px 5px 22px;
+  border: 1px solid #8bc9f5;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c9eaff 0%, #9ed6ff 100%);
+  color: #10283b;
+  box-shadow: 0 8px 24px rgba(91, 174, 232, .22), inset 0 1px 0 rgba(255, 255, 255, .8);
+  font-size: 12px;
+  font-weight: 750;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.button-send:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #d9f0ff 0%, #a8dcff 100%);
+  box-shadow: 0 12px 30px rgba(91, 174, 232, .3), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.button-send:active:not(:disabled) { transform: translateY(0) scale(.98); }
+.send-button-icon {
+  display: grid;
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  place-items: center;
+  border: 1px solid rgba(16, 40, 59, .12);
+  border-radius: 50%;
+  background: #ffffff;
+  color: #10283b;
+  box-shadow: 0 2px 8px rgba(16, 40, 59, .1);
+  transition: transform .2s ease, background .2s ease;
+}
+.button-send:hover:not(:disabled) .send-button-icon {
+  transform: translateX(2px);
+  background: #f3faff;
+}
+.button-send .icon { width: 18px; height: 18px; stroke-width: 2.1; }
+@media (prefers-reduced-motion: reduce) {
+  .button-send, .send-button-icon { transition: none; }
+}
