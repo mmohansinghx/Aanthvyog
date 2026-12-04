@@ -98,7 +98,6 @@ export async function ProductShell({
         <div className="sidebar-footer">
           <div className="preview-avatar" aria-hidden="true">A</div>
           <div><strong>{user.user_metadata?.user_name || user.email || "Signed-in user"}</strong><span>GitHub account</span></div>
-          <SignOutButton />
         </div>
       </aside>
 
