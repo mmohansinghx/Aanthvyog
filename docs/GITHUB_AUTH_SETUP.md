@@ -26,13 +26,14 @@ The anon/publishable key is intended for client-facing Supabase projects and mus
 3. Supabase redirects to `/auth/callback`.
 4. The callback exchanges the authorization code and stores access/refresh tokens in HttpOnly cookies.
 5. Workspace routes check the Supabase user endpoint before rendering.
-6. `/auth/logout` clears the local auth cookies.
+6. `/auth/logout` asks Supabase to revoke the active session, then clears the local auth cookies.
 
 ## Verification still required
 
 - Configure the environment variables in the local/deployment environment.
 - Test GitHub sign-in and sign-out in a running app.
 - Confirm the production callback URL is allowlisted.
-- Add refresh-token rotation and database-backed project persistence in the next milestone.
+- Add refresh-token rotation so sessions renew without requiring another sign-in.
+- Add database-backed project persistence in the next milestone.
 
 No OAuth client secret or Supabase service-role key belongs in this repository.
