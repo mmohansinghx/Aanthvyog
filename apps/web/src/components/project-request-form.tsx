@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import type { ReactNode } from "react";
 import { ArrowIcon, DemoBadge } from "@/components/ui";
 import {
@@ -63,6 +63,13 @@ export function ProjectRequestForm() {
   const [request, setRequest] = useState(emptyRequest);
   const [errors, setErrors] = useState<ProjectRequestErrors>({});
   const [previewVisible, setPreviewVisible] = useState(false);
+
+  useEffect(() => {
+    const idea = new URLSearchParams(window.location.search).get("idea");
+    if (idea) {
+      setRequest((current) => ({ ...current, objective: idea.slice(0, 800) }));
+    }
+  }, []);
 
   function updateField(field: keyof ProjectRequestInput, value: string) {
     setRequest((current) => ({ ...current, [field]: value }));
