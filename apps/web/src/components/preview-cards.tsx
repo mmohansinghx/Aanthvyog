@@ -61,6 +61,12 @@ const rolePreviews = [
     description: "Would verify acceptance criteria and prepare a handover.",
     handoff: "Test evidence and release notes",
   },
+  {
+    number: "04",
+    title: "Presentation Designer Agent",
+    description: "Would turn approved project information into a polished, editable PowerPoint deck.",
+    handoff: "Editable PPTX and speaker notes",
+  },
 ];
 
 export function AgentRolePreviews() {
