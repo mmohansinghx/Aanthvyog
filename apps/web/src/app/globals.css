@@ -573,3 +573,56 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* AANTVYOG Sky / Ice visual system */
+:root {
+  --paper: #f5faff;
+  --surface: #ffffff;
+  --surface-muted: #edf7ff;
+  --ink: #29445f;
+  --ink-strong: #102d49;
+  --muted: #607b94;
+  --line: #dcecf8;
+  --line-strong: #c6e2f5;
+  --sage: #38bdf8;
+  --sage-dark: #0284c7;
+  --sage-soft: #e0f2fe;
+  --sand: #d8ecfa;
+  --clay: #0ea5e9;
+  --warning: #b7791f;
+  --shadow: 0 18px 54px rgba(14, 116, 178, .09);
+  color-scheme: light;
+}
+html, body { background: var(--paper); color: var(--ink); }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible { outline-color: #38bdf8; }
+::selection { background: #bae6fd; color: #0c3554; }
+.wordmark-mark { border-color: #b9def4; color: #0284c7; background: #f0f9ff; }
+.wordmark-inverse .wordmark-mark { border-color: #7dd3fc; color: #e0f2fe; }
+.button-primary { background: #0284c7; color: #fff; }
+.button-primary:hover:not(:disabled) { background: #0369a1; }
+.button-dark { background: #0f3656; color: #fff; }
+.button-dark:hover:not(:disabled) { background: #16466c; }
+.quiet-link, .text-link, .panel-link { color: #0277b5; }
+.quiet-link:hover, .text-link:hover, .panel-link:hover { color: #075985; }
+.hero-tagline, .hero-copy h1 span { color: #0284c7; }
+.kicker-line { background: #38bdf8; }
+.hero-visual { background: radial-gradient(ellipse at 48% 45%, #e0f2fe 0, #eff8ff 48%, rgba(239,248,255,0) 76%); border-color: #d5ebfa; }
+.workflow-preview { background: rgba(255,255,255,.97); border-color: #d8eaf7; }
+.workflow-step { border-color: #e1eff9; background: #f8fcff; }
+.workflow-step-demo { border-color: #bae6fd; background: #eff9ff; }
+.workflow-step-number, .workflow-step-demo .workflow-step-number { border-color: #c6e2f5; color: #0284c7; }
+.principle-card, .capability-card, .agent-role-card, .trust-card, .metric-card, .panel { background: #fff; border-color: #dcecf8; }
+.trust-card-sage, .metric-highlight { background: #eaf7ff; border-color: #cfeafa; }
+.landing-cta { background: linear-gradient(110deg, #075985, #0284c7 62%, #38bdf8); }
+.landing-cta .eyebrow, .landing-cta p:not(.eyebrow) { color: #e0f2fe; }
+.sidebar { background: #fbfdff; border-color: #dcecf8; }
+.side-nav-link:hover { background: #eff8ff; color: #103b5b; }
+.side-nav-link.is-active { background: #e0f2fe; color: #075985; }
+.sidebar-note { border-color: #d8eaf7; background: #eff8ff; }
+.preview-avatar { border-color: #c6e2f5; background: #eff8ff; color: #0284c7; }
+.topbar { border-color: #dcecf8; background: rgba(250,253,255,.9); }
+.demo-notice { border-color: #d5eaf8; background: #f4faff; }
+.demo-notice-mark { border-color: #bae6fd; color: #0284c7; }
+.count-tag { background: #eaf6ff; color: #17618e; }
+.status-dot, .workspace-label-dot, .preview-chip-dot { background: #38bdf8; }
