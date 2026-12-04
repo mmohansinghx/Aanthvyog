@@ -342,8 +342,9 @@ export function ProjectRequestForm() {
         </div>
 
         <div className="form-actions">
-          <button type="submit" className="button button-primary">
-            Review this request <ArrowIcon />
+          <button type="submit" className="button button-primary button-send">
+            <span>Review this request</span>
+            <span className="send-button-icon"><ArrowIcon /></span>
           </button>
           <span>This does not submit or save your request.</span>
         </div>
