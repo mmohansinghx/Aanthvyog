@@ -62,7 +62,7 @@ export default function Home() {
       <section className="command-main">
         <header className="command-topbar">
           <nav aria-label="Quick links"><a href="#toolkit">Build</a><a href="#agents">Agents</a><a href="#toolkit">Templates</a><a href="#about">Resources</a></nav>
-          <div className="command-top-actions"><a href="#recent-projects" aria-label="Recent projects"><Glyph name="search" /></a><a href="/access" aria-label="Workspace status"><Glyph name="bell" /></a><span className="top-avatar">A</span></div>
+          <div className="command-top-actions"><a href="#recent-projects" aria-label="Recent projects"><Glyph name="search" /></a><a href="/access" aria-label="Workspace status"><Glyph name="bell" /></a><Link className="topbar-access" href="/login">Sign in</Link><span className="top-avatar">A</span></div>
         </header>
 
         <div className="command-content">
