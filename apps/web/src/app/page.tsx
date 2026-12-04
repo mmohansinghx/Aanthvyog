@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AgentRolePreviews, WorkflowPreview } from "@/components/preview-cards";
 import { ArrowIcon, DemoBadge, SectionHeading, Wordmark } from "@/components/ui";
+import { HeroPrompt } from "@/components/hero-prompt";
 
 const principles = [
   {
@@ -75,6 +76,7 @@ export default function Home() {
             and deliver your web application through a coordinated engineering
             workflow.
           </p>
+          <HeroPrompt />
           <div className="hero-actions">
             <Link className="button button-primary" href="/dashboard">
               Explore Workspace <ArrowIcon />
