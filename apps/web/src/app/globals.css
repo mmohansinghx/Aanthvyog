@@ -626,3 +626,11 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .demo-notice-mark { border-color: #bae6fd; color: #0284c7; }
 .count-tag { background: #eaf6ff; color: #17618e; }
 .status-dot, .workspace-label-dot, .preview-chip-dot { background: #38bdf8; }
+
+/* Four-agent layout and presentation role */
+.agent-role-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.agent-role-card { border-color: #d8eaf7; background: linear-gradient(180deg, #ffffff 0%, #f8fcff 100%); }
+.agent-role-card:nth-child(4) { border-color: #a5ddfa; background: linear-gradient(160deg, #eff9ff 0%, #ffffff 75%); }
+.agent-role-card:nth-child(4) .agent-role-number { color: #0284c7; }
+@media (max-width: 1050px) { .agent-role-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .agent-role-grid { grid-template-columns: 1fr; } }
