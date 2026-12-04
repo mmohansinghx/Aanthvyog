@@ -616,3 +616,104 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
   .button-send, .send-button-icon { transition: none; }
 }
+
+
+/* Landing-page idea composer and prominent send control */
+.hero-prompt {
+  width: min(100%, 520px);
+  margin: 0 0 22px;
+  padding: 17px;
+  border: 1px solid #b9def7;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 14px 38px rgba(16, 40, 59, .09), 0 3px 10px rgba(95, 171, 224, .09);
+}
+.hero-prompt-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #356d96;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+.hero-prompt textarea {
+  display: block;
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  padding: 4px 1px 12px;
+  border: 0;
+  outline: 0;
+  background: #ffffff;
+  color: #101820;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.hero-prompt textarea::placeholder { color: #8095a6; opacity: 1; }
+.hero-prompt textarea:focus-visible {
+  outline: 2px solid #9ed6ff;
+  outline-offset: 4px;
+  border-radius: 5px;
+}
+.hero-prompt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #e2f1fc;
+}
+.hero-prompt-footer > span {
+  color: #68849a;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.hero-send-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 13px;
+  padding: 4px 5px 4px 17px;
+  border: 1px solid #8bc9f5;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #c9eaff 0%, #9ed6ff 100%);
+  color: #101820;
+  box-shadow: 0 7px 20px rgba(91, 174, 232, .24), inset 0 1px 0 rgba(255,255,255,.85);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 800;
+  transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+.hero-send-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 26px rgba(91, 174, 232, .34), inset 0 1px 0 rgba(255,255,255,.9);
+  filter: saturate(1.08);
+}
+.hero-send-button:active:not(:disabled) { transform: translateY(0) scale(.97); }
+.hero-send-button:disabled { cursor: not-allowed; opacity: .55; box-shadow: none; }
+.hero-send-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 50%;
+  background: #101820;
+  color: #ffffff;
+  box-shadow: 0 2px 7px rgba(16, 24, 32, .2);
+  transition: transform .2s ease, background .2s ease;
+}
+.hero-send-icon svg { width: 18px; height: 18px; }
+.hero-send-button:hover:not(:disabled) .hero-send-icon {
+  transform: translateY(-1px);
+  background: #20384a;
+}
+@media (max-width: 620px) {
+  .hero-prompt { padding: 14px; border-radius: 15px; }
+  .hero-prompt-footer { align-items: flex-end; }
+  .hero-prompt-footer > span { max-width: 145px; }
+  .hero-send-button { min-height: 43px; gap: 8px; padding-left: 13px; }
+  .hero-send-icon { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-send-button, .hero-send-icon { transition: none; }
+}
