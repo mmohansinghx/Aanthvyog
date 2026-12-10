@@ -70,7 +70,7 @@ export default function Home() {
             <div className="hero-orb hero-orb-one" /><div className="hero-orb hero-orb-two" />
             <div className="hero-pill"><Glyph name="sparkle" /> AI WORKSPACE FOR BUILDERS</div>
             <h1>Build with <span>AANTVYOG</span></h1>
-            <p className="command-hero-copy">Turn your ideas into websites, apps, and presentations —<br className="desktop-break" /> with a team of specialized AI agents.</p>
+            <p className="command-hero-copy">Turn your ideas into clear briefs for websites, apps, and presentations —<br className="desktop-break" /> with a planned workflow for specialized AI roles.</p>
             <HeroPrompt />
             <div className="prompt-types" aria-label="Supported project types">
               <span><Glyph name="grid" /> Website</span><span><Glyph name="phone" /> Web App</span><span><Glyph name="presentation" /> Presentation</span><span><Glyph name="sparkle" /> Other</span>

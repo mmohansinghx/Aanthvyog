@@ -4,9 +4,16 @@ export type ProjectRequestInput = {
   objective: string;
   audience: string;
   features: string;
+  userRoles: string;
   authentication: string;
+  authorization: string;
   database: string;
+  integrations: string;
   preferredTechnology: string;
+  frontend: string;
+  backend: string;
+  databasePreference: string;
+  hosting: string;
   constraints: string;
   additionalRequirements: string;
 };
@@ -29,6 +36,8 @@ export function validateProjectRequest(
     .filter(Boolean);
   const authentication = input.authentication.trim();
   const database = input.database.trim();
+  const userRoles = input.userRoles.split("\n").map((role) => role.trim()).filter(Boolean);
+  const integrations = input.integrations.split("\n").map((integration) => integration.trim()).filter(Boolean);
 
   if (name.length < 3 || name.length > 80) {
     errors.name = "Use a project name between 3 and 80 characters.";
@@ -55,6 +64,18 @@ export function validateProjectRequest(
   }
   if (!database) {
     errors.database = "Choose a data and database requirement.";
+  }
+  if (userRoles.length > 8 || userRoles.some((role) => role.length > 80)) {
+    errors.userRoles = "Add up to 8 user roles, each up to 80 characters.";
+  }
+  if (!input.authorization.trim() || input.authorization.trim().length > 1000) {
+    errors.authorization = "Describe who can access or change project data in 1,000 characters or fewer.";
+  }
+  if (integrations.length > 8 || integrations.some((integration) => integration.length > 120)) {
+    errors.integrations = "Add up to 8 integrations, each up to 120 characters.";
+  }
+  for (const field of ["frontend", "backend", "databasePreference", "hosting"] as const) {
+    if (input[field].trim().length > 100) errors[field] = "Keep this preference to 100 characters or fewer.";
   }
   if (input.preferredTechnology.trim().length > 80) {
     errors.preferredTechnology = "Keep the technology preference to 80 characters or fewer.";

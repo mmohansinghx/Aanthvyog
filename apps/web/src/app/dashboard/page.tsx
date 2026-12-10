@@ -15,9 +15,9 @@ export default function DashboardPage() {
   return (
     <ProductShell active="overview">
       <PageHeading
-        eyebrow="THURSDAY · 12 NOVEMBER"
-        title="A little more clarity, every day."
-        description="A preview of the project room, using sample records to show how the work could feel."
+        eyebrow="WORKSPACE DASHBOARD · LOCAL PREVIEW"
+        title="Your work starts with clear scope."
+        description="Review example project requests, planned checkpoints, and recent fixture events."
         action={<Link className="button button-dark" href="/projects/new">New project request <ArrowIcon /> </Link>}
       />
 

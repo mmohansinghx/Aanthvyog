@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProductShell } from "@/components/product-shell";
 import { PageHeading, StatusPill } from "@/components/ui";
 import { getDemoProject } from "@/lib/demo-data";
+import { ProjectTabs } from "@/components/product-ui";
 
 function EventMarker({ kind }: { kind: string }) {
   const marker = kind === "approval" ? "✓" : kind === "requirements" ? "≋" : "↗";
@@ -18,11 +19,7 @@ export default async function ProjectActivityPage({ params }: { params: Promise<
     <ProductShell active="projects">
       <div className="back-link-row"><Link className="back-link" href={`/projects/${project.id}`}><span aria-hidden="true">←</span> Project overview</Link><span className="sample-route-label">SAMPLE TIMELINE</span></div>
       <PageHeading eyebrow="PROJECT ACTIVITY · EXAMPLE" title="A visible trail of decisions." description={`A static example timeline for ${project.name}. No events are written to an audit log.`} action={<StatusPill status={project.status} />} />
-      <div className="workspace-tabs" role="navigation" aria-label="Project sections">
-        <Link className="workspace-tab" href={`/projects/${project.id}`}>Overview</Link>
-        <Link className="workspace-tab" href={`/projects/${project.id}/approval`}>Approval</Link>
-        <Link className="workspace-tab is-selected" href={`/projects/${project.id}/activity`}>Activity</Link>
-      </div>
+      <ProjectTabs projectId={project.id} selected="activity" />
 
       <section className="panel timeline-panel">
         <div className="panel-heading"><div><p className="eyebrow">PROJECT HISTORY</p><h2>Recent events</h2></div><span className="sample-route-label">DEMO FIXTURE</span></div>

@@ -20,19 +20,23 @@ The helper temporarily prepends the already verified Node.js `24.22.3` directory
 ## Preview routes
 
 - `/` — AANTVYOG landing page.
-- `/dashboard` — sample project overview and activity.
-- `/projects/new` — structured request form with browser-only validation and preview.
-- `/projects/studio-operations` — example project workspace and status stages.
-- `/projects/studio-operations/approval` — approval interface with actions disabled.
-- `/projects/studio-operations/activity` — static example timeline.
+- `/dashboard` — sample project overview and workflow status.
+- `/projects` — project fixture gallery.
+- `/projects/new` — four-step structured request builder; browser-only validation and review.
+- `/assistant` — static requirements example; no text is processed by AI.
+- `/agents` and `/agents/architect`, `/agents/engineer`, `/agents/qa-delivery` — planned role previews; no agent runs.
+- `/approvals` — approval queue preview with actions disabled.
+- `/activity` — static sample events, not an audit log.
+- `/settings` — unconnected account, workspace, and privacy settings preview.
+- `/projects/studio-operations` — example project workspace and lifecycle stages.
+- `/projects/studio-operations/architecture`, `/agents`, `/tasks`, `/build`, `/files`, `/preview`, `/approval`, `/activity`, `/settings`, `/handover` — project sections built from labelled fixtures; no project artifacts exist.
 - `/access` — explains that authentication is not connected.
 
 ## Current interface scope
 
-The refreshed landing page presents the proposed workflow and planned agent roles. The dashboard and workspace use static, visibly labelled fixtures. The request builder covers product type, intended outcome and users, required features, authentication/data needs, technology preference, constraints, and extra context. It validates and summarizes the brief in page state only. Approval actions are disabled; the activity page contains illustrative events rather than an audit log.
+The existing public landing page is preserved. The workspace uses a navy sidebar, responsive blue-toned surfaces, project navigation, a dashboard, fixture gallery, static requirement assistant example, planned agent-role pages, approval center, and activity/settings previews. The request builder has four steps for project basics, requirements, technology constraints, and review. It validates and previews the brief in page state only. The workspace includes lifecycle, architecture, tasks, files, static app preview, approval, activity, settings, and handover screens. Notification/profile controls explain that they are disconnected. Approval and download actions remain disabled.
 
-The form does not submit to a server and its preview is held only in component state. The dashboard, workspace, approval, and activity content comes from `src/lib/demo-data.ts`; it is not database-backed. There is no authentication, API, persistence, Supabase configuration, AI provider, agent execution, or generated-code execution. The approved Supabase setup foundation is documented in ../../docs/PHASE_1_SUPABASE_SETUP.md; it is not yet connected to this app. Do not enter sensitive or private data.
-
+The form does not submit to a server and its preview is held only in component state. Dashboard, workspace, approval, activity, role, task, code-tree, preview, and handover content comes from static fixtures; it is not database-backed. No activity entry is a real audit event. There is no authentication, API, persistence, AI provider, notification service, agent execution, generated source, or generated-code execution. The approved Supabase setup foundation is documented in ../../docs/PHASE_1_SUPABASE_SETUP.md but is not connected to this app. Do not enter sensitive or private data.
 ## Local checks
 
 ```powershell
@@ -42,4 +46,4 @@ npm test
 npm run build
 ```
 
-Vitest covers the browser-only request validation and preview labels. A local headless Chromium layout check loaded all seven routes at 320, 390, 768, and 1440 CSS pixel widths; no document exceeded the requested viewport width. It does not test authentication, ownership, persistence, approvals, cancellation, audit storage, Catalyst integration, or the M1 backend acceptance criteria.
+Vitest covers request validation and the local form, preview-device, notification, and profile interactions. The latest browser pass checked all 24 preview routes at 1366px and 12 representative routes at 375, 390, 768, 1024, 1366, and 1440px (72 responsive route/viewport checks); no horizontal overflow or missing page heading was found. The local form's invalid states, four-step review, browser-local preview and idea handoff, disabled approval controls, mobile navigation, and static preview-size selector were exercised. No browser console warnings or errors were recorded. This UI work does not test authentication, ownership, persistence, approval recording, cancellation, audit storage, Supabase integration, or M1 backend acceptance criteria.

@@ -2,6 +2,15 @@
 
 All notable changes to the AANTVYOG foundation package are recorded here.
 
+## 2026-11-14 - Product workspace UI expansion
+- Expanded the local frontend into a responsive workspace with Dashboard, Projects, Create Project, Requirements Assistant, Agents, Approvals, Activity, and Settings navigation.
+- Added a four-step project request builder covering product basics, structured requirements and permissions, technology constraints, and a page-only review summary.
+- Added project Architecture, Agents, Tasks, Files, static Preview, Approval, Activity, Settings, Build, and Handover views, plus individual Architect, Engineer, and QA & Delivery role pages.
+- Kept all sample content explicitly labelled as fixture or not created. Notification and profile controls state that services and sign-in are disconnected. Approval, agent execution, and file download actions remain disabled.
+- No dependency, external service, API, authentication, database, AI provider, deployment, or generated-code execution was added.
+- Verification: `npm run lint`, `npm run typecheck`, `npm test` (5 files / 11 tests), and `npm run build` passed. Browser review checked all 24 preview routes at 1366px and nine representative routes at 375, 390, 768, 1024, and 1440px (69 route/viewport checks total); no document-width overflow or missing page heading was found. The browser request preview and device selector interactions worked, with no console warnings/errors in the interaction check.
+- Not committed, pushed, or deployed.
+
 ## 2026-11-12 - Premium frontend UI refresh
 - Updated the landing page, workspace shell, dashboard, structured request builder, project brief, approval preview, activity timeline, and access-status page with a cohesive responsive design system.
 - Added local workflow, task-board, and planned agent-role previews; clearly marked example content and kept approval actions disabled.
@@ -55,3 +64,12 @@ All notable changes to the AANTVYOG foundation package are recorded here.
 - Recorded current Node 24 LTS patch `24.22.3`, Catalyst security minimum, CLI `1.27.2`, Slate Node 22 compatibility, and the side-by-side upgrade proposal.
 - Added a versioned frontend/backend, data/API, test, cost-control, and coding-sequence blueprint for founder review.
 - No Node or global tool was installed/changed; no Catalyst project, database table, deployment, or test was created/run.
+
+## 2026-12-10 - Local product workspace UI refresh
+- Preserved the latest GitHub `main` landing page, Phase 1 documentation, migration guide, and environment example while restoring the earlier local workspace work.
+- Added local preview views for the project gallery, requirements assistant example, planned agent roles, approvals, activity, settings, and project sections; all records remain static fixtures.
+- Reworked workspace typography into named CSS type tokens, raised body/navigation/form text to the requested readable scale, and corrected active navigation semantics for desktop and mobile.
+- Kept request review browser-local, approval actions disabled, the project preview clearly static, and AI execution explicitly unavailable.
+- Ran `npm run lint`, `npm run typecheck`, `npm test` (5 files, 12 tests), and `npm run build` on Node.js 24.22.3; all passed.
+- Reviewed all 24 preview routes at 1366px and 12 representative routes at each of 375, 390, 768, 1024, 1366, and 1440px; found no horizontal overflow or missing page heading. Browser console warnings/errors: none recorded.
+- No authentication, backend integration, database connection, new dependency, deployment, or GitHub push was added.

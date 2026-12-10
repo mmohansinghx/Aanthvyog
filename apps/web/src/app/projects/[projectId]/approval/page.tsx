@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ProductShell } from "@/components/product-shell";
 import { PageHeading, StatusPill } from "@/components/ui";
 import { getDemoProject } from "@/lib/demo-data";
+import { ProjectTabs } from "@/components/product-ui";
 
 export default async function ApprovalPreviewPage({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
@@ -13,11 +14,7 @@ export default async function ApprovalPreviewPage({ params }: { params: Promise<
     <ProductShell active="projects">
       <div className="back-link-row"><Link className="back-link" href={`/projects/${project.id}`}><span aria-hidden="true">←</span> Project overview</Link><span className="sample-route-label">APPROVAL PREVIEW</span></div>
       <PageHeading eyebrow="REVIEW CHECKPOINT" title="A clear yes starts with a clear scope." description="Read the specification version that this approval would refer to." action={<StatusPill status={project.status} />} />
-      <div className="workspace-tabs" role="navigation" aria-label="Project sections">
-        <Link className="workspace-tab" href={`/projects/${project.id}`}>Overview</Link>
-        <Link className="workspace-tab is-selected" href={`/projects/${project.id}/approval`}>Approval <span className="tab-dot" /></Link>
-        <Link className="workspace-tab" href={`/projects/${project.id}/activity`}>Activity</Link>
-      </div>
+      <ProjectTabs projectId={project.id} selected="approval" />
 
       <div className="approval-layout">
         <section className="panel approval-spec-panel">

@@ -21,8 +21,15 @@ export type DemoProject = {
     audience: string;
     features: string[];
     authentication: string;
+    authorization: string;
     database: string;
+    userRoles: string[];
+    integrations: string[];
     preferredTechnology: string;
+    frontend: string;
+    backend: string;
+    databasePreference: string;
+    hosting: string;
     additionalRequirements: string;
     constraints: string[];
     specificationVersion: number;
@@ -57,8 +64,15 @@ export const demoProjects: DemoProject[] = [
         "Follow-up list with due dates",
       ],
       authentication: "Team sign-in · planned",
+      authorization: "Owner, coordinator, and read-only roles · review needed",
       database: "Booking and follow-up records · planned",
+      userRoles: ["Studio owner", "Coordinator", "Read-only reviewer"],
+      integrations: ["Calendar invitations · optional", "No payment integration"],
       preferredTechnology: "Not selected",
+      frontend: "Next.js · proposed",
+      backend: "Not selected",
+      databasePreference: "Relational records · proposed",
+      hosting: "Not selected",
       additionalRequirements: "Show calendar invites as an optional follow-up after a booking is confirmed.",
       constraints: [
         "Keep the first version focused on desktop and mobile web.",
@@ -108,8 +122,15 @@ export const demoProjects: DemoProject[] = [
       audience: "People looking for a calm place to read or work for a while.",
       features: ["Search by area", "Place detail cards", "Accessibility notes"],
       authentication: "Not required for this concept",
+      authorization: "Public read-only directory",
       database: "Place listings · planned",
+      userRoles: ["Visitor", "Directory editor · future"],
+      integrations: ["No external integrations selected"],
       preferredTechnology: "Not selected",
+      frontend: "Not selected",
+      backend: "Not selected",
+      databasePreference: "Place records · proposed",
+      hosting: "Not selected",
       additionalRequirements: "Keep accessibility information easy to find.",
       constraints: ["No user location tracking in the first version."],
       specificationVersion: 1,

@@ -1,0 +1,9 @@
+import Link from "next/link";
+import { ProductShell } from "@/components/product-shell";
+import { PreviewNotice, SimpleList, SurfaceCard, WorkspaceHeading } from "@/components/product-ui";
+
+const exampleRequirements = ["Weekly booking overview", "Simple request intake form", "Follow-up list with due dates"];
+
+export default function AssistantPage() {
+  return <ProductShell active="requirements-assistant"><WorkspaceHeading eyebrow="REQUIREMENTS WORKSPACE" title="Make the idea easier to review." description="A guided example of how a brief can be organised. No AI model or external service is connected." action={<Link className="button button-primary" href="/projects/new">Start a structured request →</Link>} /><PreviewNotice>This is a static requirements example. It does not interpret text, call an AI provider, or save answers.</PreviewNotice><div className="workspace-card-grid"><SurfaceCard eyebrow="EXAMPLE BRIEF" title="Studio operations portal"><p className="surface-copy">Bring bookings and follow-up work into one clear view for a small studio team.</p><SimpleList items={exampleRequirements} empty="No requirements provided." /></SurfaceCard><SurfaceCard eyebrow="CLARIFY THE SCOPE" title="Questions a reviewer could ask"><SimpleList items={["Which roles can create or cancel bookings?", "Should customers receive a confirmation?", "Which records need long-term retention?", "What must remain usable on mobile?"]} empty="No review questions." /></SurfaceCard><SurfaceCard eyebrow="LOCAL INPUT" title="No prompt has been processed"><p className="surface-copy">Use the structured request builder to see an in-browser form preview. It remains in page memory and is not submitted.</p><Link className="button button-outline" href="/projects/new">Open request builder</Link></SurfaceCard></div></ProductShell>;
+}

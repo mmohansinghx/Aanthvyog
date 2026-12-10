@@ -3,14 +3,9 @@ import { notFound } from "next/navigation";
 import { ProductShell } from "@/components/product-shell";
 import { ArrowIcon, PageHeading, StatusPill } from "@/components/ui";
 import { AgentRolePreviews, TaskBoardPreview } from "@/components/preview-cards";
-import { getDemoProject, type ProjectStatus } from "@/lib/demo-data";
-
-function stageForStatus(status: ProjectStatus) {
-  if (status === "draft") return 0;
-  if (status === "requirements") return 1;
-  if (status === "awaiting_approval") return 2;
-  return 3;
-}
+import { getDemoProject } from "@/lib/demo-data";
+import { ProjectTabs } from "@/components/product-ui";
+import { getWorkflowStages } from "@/lib/workspace-demo-data";
 
 export default async function ProjectWorkspacePage({ params }: { params: Promise<{ projectId: string }> }) {
   const { projectId } = await params;
@@ -21,15 +16,11 @@ export default async function ProjectWorkspacePage({ params }: { params: Promise
     <ProductShell active="projects">
       <div className="back-link-row"><Link className="back-link" href="/dashboard#projects"><span aria-hidden="true">←</span> All example projects</Link><span className="sample-route-label">STATIC FIXTURE</span></div>
       <PageHeading eyebrow="PROJECT WORKSPACE · SAMPLE" title={project.name} description={project.summary} action={<StatusPill status={project.status} />} />
-      <div className="workspace-tabs" role="navigation" aria-label="Project sections">
-        <Link className="workspace-tab is-selected" href={`/projects/${project.id}`}>Overview</Link>
-        <Link className="workspace-tab" href={`/projects/${project.id}/approval`}>Approval <span className="tab-dot" /></Link>
-        <Link className="workspace-tab" href={`/projects/${project.id}/activity`}>Activity</Link>
-      </div>
+      <ProjectTabs projectId={project.id} selected="" />
 
       <section className="stage-tracker" aria-label="Example project progress">
-        <div className="stage-tracker-heading"><span className="eyebrow">SAMPLE PROJECT FLOW</span><span>Illustrative status only</span></div>
-        <ol>{["Request", "Requirements", "Approval", "Delivery"].map((stage, index) => <li className={index < stageForStatus(project.status) ? "stage-done" : index === stageForStatus(project.status) ? "stage-current" : ""} key={stage}><span className="stage-marker">{index < stageForStatus(project.status) ? "✓" : String(index + 1).padStart(2, "0")}</span><span>{stage}</span></li>)}</ol>
+        <div className="stage-tracker-heading"><span className="eyebrow">LIFECYCLE PREVIEW</span><span>Fixture state · no execution</span></div>
+        <ol>{getWorkflowStages(project.status).map((stage, index) => <li className={`stage-${stage.state}`} key={stage.name}><span className="stage-marker">{stage.state === "complete" ? "✓" : String(index + 1).padStart(2, "0")}</span><span>{stage.name}<small className="stage-description">{stage.detail}</small></span></li>)}</ol>
       </section>
 
       <div className="workspace-grid">
@@ -61,6 +52,9 @@ export default async function ProjectWorkspacePage({ params }: { params: Promise
       </div>
 
       <TaskBoardPreview />
+      <section className="project-shortcuts" aria-label="Project workspace shortcuts">
+        {[["Architecture", "architecture"], ["Agent workspace", "agents"], ["Tasks and progress", "tasks"], ["Build progress", "build"], ["Files and source", "files"], ["Application preview", "preview"], ["Handover", "handover"], ["Settings", "settings"]].map(([label, path]) => <Link href={`/projects/${project.id}/${path}`} key={path}>{label}<span aria-hidden="true">→</span></Link>)}
+      </section>
       <section className="agent-preview-section">
         <div className="section-intro"><p className="eyebrow">INTENDED SPECIALIST ROLES</p><h2>Planned collaboration, clearly handed off.</h2><p>Role cards illustrate the proposed workflow. There are no connected agents or active runs.</p></div>
         <AgentRolePreviews />

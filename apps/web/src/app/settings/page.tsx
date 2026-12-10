@@ -1,0 +1,7 @@
+import Link from "next/link";
+import { ProductShell } from "@/components/product-shell";
+import { PreviewNotice, SurfaceCard, WorkspaceHeading } from "@/components/product-ui";
+
+export default function SettingsPage() {
+  return <ProductShell active="settings"><WorkspaceHeading eyebrow="WORKSPACE SETTINGS" title="Settings are not connected." description="Review the intended account and workspace controls without changing any settings." /><PreviewNotice>This local preview has no signed-in account, stored preferences, invitations, or admin actions.</PreviewNotice><div className="workspace-card-grid"><SurfaceCard eyebrow="ACCOUNT" title="No account session"><p className="surface-copy">Authentication, invite acceptance, recovery, and profile management are not implemented.</p><Link className="text-link" href="/access">View access readiness →</Link></SurfaceCard><SurfaceCard eyebrow="WORKSPACE" title="Individual ownership model"><p className="surface-copy">The approved M1 direction is one authenticated owner per project, enforced on the server. Workspace collaboration is not implemented here.</p></SurfaceCard><SurfaceCard eyebrow="DATA & PRIVACY" title="No personal data"><p className="surface-copy">This preview uses static invented records only. No data export or deletion action is connected.</p></SurfaceCard><SurfaceCard eyebrow="COST CONTROLS" title="No services connected"><p className="surface-copy">There are no paid integrations, AI providers, hosting credentials, or billing controls in this interface.</p></SurfaceCard></div></ProductShell>;
+}
