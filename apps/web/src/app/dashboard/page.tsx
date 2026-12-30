@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ProductShell } from "@/components/product-shell";
 import { ArrowIcon, ArrowLink, PageHeading, StatusPill } from "@/components/ui";
 import { demoProjects } from "@/lib/demo-data";
+import { SavedLocalProjects } from "@/components/saved-local-projects";
 
 function ActivityGlyph({ kind }: { kind: string }) {
   const glyph = kind === "approval" ? "✓" : kind === "requirements" ? "≋" : "↗";
@@ -20,6 +21,8 @@ export default function DashboardPage() {
         description="Review example project requests, planned checkpoints, and recent fixture events."
         action={<Link className="button button-dark" href="/projects/new">New project request <ArrowIcon /> </Link>}
       />
+
+      <SavedLocalProjects />
 
       <section className="metric-grid" aria-label="Example project counts">
         <article className="metric-card metric-highlight"><div className="metric-top"><span>EXAMPLE PROJECTS</span><span className="metric-spark">✳</span></div><div className="metric-value">{String(demoProjects.length).padStart(2, "0")}</div><p>Static preview records</p><div className="metric-foot"><span className="metric-caption">NOT ACCOUNT DATA</span><span className="foot-arrow"><ArrowIcon /></span></div></article>

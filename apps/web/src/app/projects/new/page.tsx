@@ -14,7 +14,7 @@ export default async function NewProjectPage({
   return (
     <ProductShell active="create-project">
       <div className="back-link-row"><Link className="back-link" href="/projects"><span aria-hidden="true">←</span> All projects</Link><span className="step-indicator">REQUEST BUILDER <b>·</b> 4 STEPS</span></div>
-      <PageHeading eyebrow="NEW PROJECT REQUEST" title="Give the idea a good beginning." description="Shape a clear brief before any work starts. This local preview does not save or submit your request." action={null} />
+      <PageHeading eyebrow="NEW PROJECT REQUEST" title="Give the idea a good beginning." description="Shape a clear brief and save a draft in this browser. No cloud service or AI agent is connected." action={null} />
       <ProjectRequestForm key={initialIdea} initialIdea={initialIdea} />
     </ProductShell>
   );
