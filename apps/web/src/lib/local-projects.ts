@@ -19,6 +19,17 @@ type StoredProjects = {
   projects: LocalProject[];
 };
 
+function isRequestInput(value: unknown): value is ProjectRequestInput {
+  if (!value || typeof value !== "object") return false;
+  const request = value as Record<string, unknown>;
+  const fields: Array<keyof ProjectRequestInput> = [
+    "name", "applicationType", "objective", "audience", "features", "userRoles",
+    "authentication", "authorization", "database", "integrations", "preferredTechnology",
+    "frontend", "backend", "databasePreference", "hosting", "constraints", "additionalRequirements",
+  ];
+  return fields.every((field) => typeof request[field] === "string");
+}
+
 function isProject(value: unknown): value is LocalProject {
   if (!value || typeof value !== "object") return false;
   const project = value as Partial<LocalProject>;
@@ -28,8 +39,7 @@ function isProject(value: unknown): value is LocalProject {
     && project.status === "draft"
     && typeof project.createdAt === "string"
     && typeof project.updatedAt === "string"
-    && Boolean(project.request)
-    && typeof project.request === "object";
+    && isRequestInput(project.request);
 }
 
 export function readLocalProjects(): LocalProject[] {
