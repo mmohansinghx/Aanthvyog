@@ -7,6 +7,7 @@ const navigation = [
   { href: "/dashboard", label: "Dashboard", glyph: "▦", group: "Workspace" },
   { href: "/projects", label: "Projects", glyph: "◫", group: "Workspace" },
   { href: "/projects/new", label: "Create project", glyph: "+", group: "Workspace" },
+  { href: "/builder", label: "Website builder", glyph: "▣", group: "Build" },
   { href: "/assistant", label: "Requirements assistant", glyph: "✳", group: "Build" },
   { href: "/agents", label: "Agents", glyph: "◇", group: "Build" },
   { href: "/approvals", label: "Approvals", glyph: "✓", group: "Build" },
