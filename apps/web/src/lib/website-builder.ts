@@ -25,11 +25,11 @@ export type WebsiteBrief = {
 };
 
 function escapeHtml(value: string) {
-  return value.replace(/[&<>"']/g, (character) => ({
+  const entities: Record<string, string> = {
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[character] ?? character);
+  };
+  return value.replace(/[&<>"']/g, (character) => entities[character] ?? character);
 }
-
 function sentenceFromPrompt(prompt: string) {
   const clean = prompt.trim().replace(/\s+/g, " ");
   if (!clean) return "A better way to bring your next big idea to life.";
