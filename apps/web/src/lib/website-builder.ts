@@ -66,3 +66,11 @@ export function buildWebsiteHtml(brief: WebsiteBrief) {
 <section class="wrap section" id="approach"><div class="cta" id="contact"><div><div class="eyebrow" style="color:#fff9">A GOOD NEXT STEP</div><h2>Ready to make progress?</h2><p>Tell us what you are working towards. We’ll help you find a clear way forward.</p></div><a href="mailto:hello@example.com">Start a conversation ↗</a></div></section></main>
 <footer class="wrap"><span>© ${new Date().getFullYear()} ${brand}. All rights reserved.</span><span>Made with intention.</span></footer></body></html>`;
 }
+export function recommendPaletteId(prompt: string, category: WebsiteBrief["category"]) {
+  const text = prompt.toLowerCase();
+  if (/finance|bank|fintech|software|saas|technology|ai |artificial intelligence|security/.test(text) || category === "saas") return "midnight";
+  if (/food|coffee|organic|nature|wellness|garden|sustainab/.test(text)) return "forest";
+  if (/creative|design|artist|photography|portfolio|studio/.test(text) || category === "portfolio") return "violet";
+  if (/fashion|beauty|restaurant|hotel|interior|real estate/.test(text)) return "sunset";
+  return category === "business" ? "forest" : "midnight";
+}
