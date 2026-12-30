@@ -153,7 +153,7 @@ export function parseProjectRequestV1(input: unknown): ProjectRequestV1 {
   };
 }
 
-/** RFC 8785-style canonical JSON for the bounded JSON values accepted here. */
+/** Deterministic serializer for bounded JSON values; RFC 8785 conformance is pending. */
 export function canonicalizeJson(value: unknown): string {
   const ancestors = new Set<object>();
 
