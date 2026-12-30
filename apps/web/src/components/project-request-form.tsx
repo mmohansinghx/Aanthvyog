@@ -1,8 +1,10 @@
 "use client";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { DemoBadge } from "@/components/ui";
 import { validateProjectRequest, type ProjectRequestErrors, type ProjectRequestInput } from "@/lib/request-validation";
+import { saveLocalProject } from "@/lib/local-projects";
 
 const emptyRequest: ProjectRequestInput = {
   name: "", applicationType: "", objective: "", audience: "", features: "", userRoles: "",
@@ -40,12 +42,13 @@ export function ProjectRequestForm({ initialIdea = "" }: { initialIdea?: string 
   const [request, setRequest] = useState(() => ({ ...emptyRequest, objective: initialIdea }));
   const [errors, setErrors] = useState<ProjectRequestErrors>({});
   const [step, setStep] = useState(0);
-  const [previewVisible, setPreviewVisible] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const router = useRouter();
 
   function updateField(field: keyof ProjectRequestInput, value: string) {
     setRequest((current) => ({ ...current, [field]: value }));
     setErrors((current) => ({ ...current, [field]: undefined }));
-    setPreviewVisible(false);
+    setSaveError(null);
   }
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -55,21 +58,28 @@ export function ProjectRequestForm({ initialIdea = "" }: { initialIdea?: string 
       const relevantErrors = Object.fromEntries(Object.entries(allErrors).filter(([key]) => fieldsByStep[step].includes(key as keyof ProjectRequestInput))) as ProjectRequestErrors;
       setErrors(relevantErrors);
       if (Object.keys(relevantErrors).length === 0) setStep((current) => current + 1);
-      setPreviewVisible(false);
       return;
     }
     const nextErrors = validateProjectRequest(request);
     setErrors(nextErrors);
-    setPreviewVisible(Object.keys(nextErrors).length === 0);
+    setSaveError(null);
+    if (Object.keys(nextErrors).length === 0) {
+      try {
+        saveLocalProject(request);
+        router.push("/dashboard");
+      } catch (error) {
+        setSaveError(error instanceof Error ? error.message : "Could not save this project in the browser.");
+      }
+    }
   }
 
   const featureCount = request.features.split("\n").map((item) => item.trim()).filter(Boolean).length;
 
   return <div className="request-layout">
     <form className="request-form panel" onSubmit={onSubmit} noValidate>
-      <header className="request-form-header"><div><p className="eyebrow">PROJECT REQUEST · STEP {String(step + 1).padStart(2, "0")}</p><h2>{steps[step]}</h2><p>Shape a clear brief before any work starts.</p></div><DemoBadge>LOCAL ONLY</DemoBadge></header>
+      <header className="request-form-header"><div><p className="eyebrow">PROJECT REQUEST · STEP {String(step + 1).padStart(2, "0")}</p><h2>{steps[step]}</h2><p>Shape a clear brief before any work starts.</p></div><DemoBadge>LOCAL SAVE</DemoBadge></header>
       <ol className="request-stepper" aria-label="Request steps">{steps.map((name, index) => <li className={index === step ? "is-current" : index < step ? "is-done" : ""} key={name}><span>{index < step ? "✓" : index + 1}</span><strong>{name}</strong></li>)}</ol>
-      <div className="request-safety-note" role="note"><span className="note-icon" aria-hidden="true">i</span><p><strong>No server is connected.</strong> Use fictional information only. This brief is held in page memory and is not saved or sent.</p></div>
+      <div className="request-safety-note" role="note"><span className="note-icon" aria-hidden="true">i</span><p><strong>No cloud service is connected.</strong> This brief will be saved in this browser on this device only. Do not enter sensitive information.</p></div>
 
       {step === 0 ? <section className="form-section"><div className="field-grid">
         <TextInput field="name" label="Project name" value={request.name} onChange={updateField} error={errors.name} required hint="3–80 characters." placeholder="e.g. Studio operations portal" />
@@ -99,11 +109,11 @@ export function ProjectRequestForm({ initialIdea = "" }: { initialIdea?: string 
 
       {step === 3 ? <section className="form-section"><div className="review-summary" aria-label="Request summary">
         <Summary label="Project" value={request.name} /><Summary label="Application type" value={request.applicationType} /><Summary label="Product description" value={request.objective} /><Summary label="Target users" value={request.audience} /><Summary label="Required features" value={request.features} /><Summary label="User roles" value={request.userRoles} /><Summary label="Authentication" value={request.authentication} /><Summary label="Permissions" value={request.authorization} /><Summary label="Data need" value={request.database} /><Summary label="Integrations" value={request.integrations} /><Summary label="Technology" value={[request.preferredTechnology, request.frontend, request.backend, request.databasePreference, request.hosting].filter(Boolean).join(" · ")} /><Summary label="Constraints" value={request.constraints} />
-      </div><div className="request-review-note"><strong>Preview only.</strong> Preparing this summary does not create a project, notify a reviewer, save data, or start any agent.</div></section> : null}
+      </div><div className="request-review-note"><strong>Local storage only.</strong> Saving creates a draft on this device. It does not upload data, start AI agents, or publish a website.</div></section> : null}
 
-      <div className="form-actions"><div className="form-actions-left">{step > 0 ? <button type="button" className="button button-outline" onClick={() => { setStep((current) => current - 1); setErrors({}); setPreviewVisible(false); }}>Back</button> : null}</div>{step < 3 ? <button type="submit" className="button button-primary">Continue to {steps[step + 1]} <span aria-hidden="true">→</span></button> : <button type="submit" className="button button-primary">Prepare local preview <span aria-hidden="true">→</span></button>}</div>
-      {previewVisible ? <section className="request-preview-result" aria-live="polite" aria-label="Local request preview"><div className="request-preview-heading"><div><p className="eyebrow">REVIEW BEFORE SUBMITTING</p><h3>Your local brief preview is ready.</h3></div><DemoBadge /></div><p>This summary is held in the current page only. It was not sent to an API, saved, or submitted.</p></section> : null}
-      <p className="form-disclaimer">No persistent project record · no authentication · no AI execution</p>
+      <div className="form-actions"><div className="form-actions-left">{step > 0 ? <button type="button" className="button button-outline" onClick={() => { setStep((current) => current - 1); setErrors({}); setSaveError(null); }}>Back</button> : null}</div>{step < 3 ? <button type="submit" className="button button-primary">Continue to {steps[step + 1]} <span aria-hidden="true">→</span></button> : <button type="submit" className="button button-primary">Save project on this device <span aria-hidden="true">→</span></button>}</div>
+      {saveError ? <p className="field-error" role="alert">{saveError}</p> : null}
+      <p className="form-disclaimer">Saved only in this browser · no cloud sync · no AI execution</p>
     </form>
     <aside className="request-aside"><div className="request-aside-card"><div className="request-aside-top"><span className="aside-icon" aria-hidden="true">✳</span><DemoBadge>GUIDED</DemoBadge></div><p className="eyebrow">A THOUGHTFUL START</p><h2>Clarity before execution.</h2><p>Capture outcomes, users, permissions, data needs, and constraints before implementation is considered.</p><ul><li>Four focused steps</li><li>Structured requirements</li><li>Reviewable summary</li><li>No connected AI or services</li></ul></div></aside>
   </div>;
